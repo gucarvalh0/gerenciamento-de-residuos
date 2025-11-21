@@ -1,367 +1,323 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teste API - Gerenciamento de Resíduos</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
-            min-height: 100vh;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        h1 {
-            color: white;
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 2.5em;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        
-        .test-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .test-card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease;
-        }
-        
-        .test-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .test-card h2 {
-            color: #667eea;
-            margin-bottom: 15px;
-            font-size: 1.5em;
-        }
-        
-        button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 1em;
-            font-weight: bold;
-            width: 100%;
-            margin-bottom: 15px;
-            transition: all 0.3s ease;
-        }
-        
-        button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .result {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 15px;
-            max-height: 300px;
-            overflow-y: auto;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-            display: none;
-        }
-        
-        .result.show {
-            display: block;
-        }
-        
-        .status {
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 10px;
-        }
-        
-        .status.success {
-            background: #d4edda;
-            color: #155724;
-        }
-        
-        .status.error {
-            background: #f8d7da;
-            color: #721c24;
-        }
-        
-        pre {
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
-        
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 10px;
-            margin-top: 15px;
-        }
-        
-        .stat-box {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        
-        .stat-box h3 {
-            font-size: 2em;
-            margin-bottom: 5px;
-        }
-        
-        .stat-box p {
-            font-size: 0.9em;
-            opacity: 0.9;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Teste da API de Gerenciamento de Residuos</h1>
-        
-        <div class="test-grid">
-            <div class="test-card">
-                <h2>Relatorio/Dashboard</h2>
-                <button onclick="testarRelatorio()">Buscar Estatisticas</button>
-                <div id="result-relatorio" class="result"></div>
-            </div>
-            
-            <div class="test-card">
-                <h2>Pontos de Descarte</h2>
-                <button onclick="listarPontos()">Listar Pontos</button>
-                <button onclick="criarPonto()">Criar Novo Ponto</button>
-                <div id="result-pontos" class="result"></div>
-            </div>
-            
-            <div class="test-card">
-                <h2>Usuarios</h2>
-                <button onclick="listarUsuarios()">Listar Usuarios</button>
-                <button onclick="criarUsuario()">Criar Novo Usuario</button>
-                <div id="result-usuarios" class="result"></div>
-            </div>
-            
-            <div class="test-card">
-                <h2>Descartes</h2>
-                <button onclick="listarDescartes()">Listar Descartes</button>
-                <button onclick="criarDescarte()">Registrar Descarte</button>
-                <div id="result-descartes" class="result"></div>
-            </div>
-        </div>
-        
-        <div id="stats-container"></div>
-    </div>
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Gerenciamento de Residuos - Interface</title>
+        <style>
+            :root{--accent:#4a90e2;--bg:#f5f7fb;--card:#ffffff;--muted:#6b7280}
+            *{box-sizing:border-box}
+            body{font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);margin:0;padding:24px}
+            .container{max-width:1100px;margin:0 auto}
+            header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+            h1{font-size:20px;margin:0;color:#111}
+            .grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+            .card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 1px 4px rgba(16,24,40,0.06)}
+            .section{margin-bottom:12px}
+            label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+            input[type=text],input[type=date],select,textarea{width:100%;padding:8px;border:1px solid #e5e7eb;border-radius:6px}
+            .row{display:flex;gap:8px}
+            .row .col{flex:1}
+            button{background:var(--accent);color:#fff;border:none;padding:10px 12px;border-radius:6px;cursor:pointer}
+            .small{font-size:13px;color:var(--muted)}
+            .list{max-height:340px;overflow:auto;padding-top:8px}
+            table{width:100%;border-collapse:collapse}
+            th,td{padding:8px;text-align:left;border-bottom:1px solid #f1f5f9;font-size:13px}
+            .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+            .stat{background:linear-gradient(90deg,var(--accent),#6c5ce7);color:#fff;padding:10px;border-radius:6px;text-align:center}
+            .muted{color:var(--muted)}
+            .checkbox-group{display:flex;flex-wrap:wrap;gap:8px}
+            .chip{padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px;font-size:13px}
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Gerenciamento de Residuos - Interface</h1>
+                <div class="small">API: <span id="api-url">http://localhost:3000</span></div>
+            </header>
 
-    <script>
-        const API_URL = 'http://localhost:3000';
+            <div class="grid">
+                <main>
+                    <div class="card section">
+                        <h2 style="margin:0 0 8px 0;font-size:16px">Cadastro de Ponto de Descarte</h2>
+                        <div class="section">
+                            <label>Nome do local</label>
+                            <input id="ponto-nome" type="text">
+                        </div>
+                        <div class="row section">
+                            <div class="col">
+                                <label>Bairro</label>
+                                <input id="ponto-bairro" type="text">
+                            </div>
+                            <div class="col">
+                                <label>Tipo de local</label>
+                                <select id="ponto-tipo">
+                                    <option value="publico">publico</option>
+                                    <option value="privado">privado</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="section">
+                            <label>Categorias de residuos aceitos</label>
+                            <div class="checkbox-group" id="categorias-ponto">
+                                <label class="chip"><input type="checkbox" value="Plastico"> Plastico</label>
+                                <label class="chip"><input type="checkbox" value="Papel"> Papel</label>
+                                <label class="chip"><input type="checkbox" value="Vidro"> Vidro</label>
+                                <label class="chip"><input type="checkbox" value="Metal"> Metal</label>
+                                <label class="chip"><input type="checkbox" value="Eletronico"> Eletronico</label>
+                                <label class="chip"><input type="checkbox" value="Organico"> Organico</label>
+                            </div>
+                        </div>
+                        <div class="row section">
+                            <div class="col">
+                                <label>Latitude</label>
+                                <input id="ponto-lat" type="text">
+                            </div>
+                            <div class="col">
+                                <label>Longitude</label>
+                                <input id="ponto-lon" type="text">
+                            </div>
+                        </div>
+                        <div class="section row">
+                            <button id="btn-criar-ponto">Criar Ponto</button>
+                            <button id="btn-listar-pontos" style="background:#64748b">Listar Pontos</button>
+                        </div>
+                        <div id="msg-ponto" class="small" style="margin-top:8px"></div>
+                    </div>
 
-        async function testarRelatorio() {
-            const resultDiv = document.getElementById('result-relatorio');
-            try {
-                const response = await fetch(`${API_URL}/relatorio`);
-                const data = await response.json();
-                
-                resultDiv.innerHTML = `
-                    <div class="status success">Sucesso!</div>
-                    <div class="stats">
-                        <div class="stat-box">
-                            <h3>${data.numeroTotalUsuarios}</h3>
-                            <p>Usuários</p>
+                    <div class="card section">
+                        <h2 style="margin:0 0 8px 0;font-size:16px">Registro de Descarte</h2>
+                        <div class="section">
+                            <label>Usuario</label>
+                            <select id="select-usuario"></select>
+                            <div style="margin-top:8px" class="small">Ou criar novo usuario</div>
+                            <div class="row" style="margin-top:6px">
+                                <input id="novo-usuario-nome" type="text" placeholder="Nome">
+                                <input id="novo-usuario-email" type="text" placeholder="Email">
+                                <button id="btn-criar-usuario" style="flex:0 0 120px">Criar</button>
+                            </div>
                         </div>
-                        <div class="stat-box">
-                            <h3>${data.totalPontosDescarte}</h3>
-                            <p>Pontos</p>
+                        <div class="section">
+                            <label>Ponto de Descarte</label>
+                            <select id="select-ponto"></select>
                         </div>
-                        <div class="stat-box">
-                            <h3>${data.totalDescartes}</h3>
-                            <p>Descartes</p>
+                        <div class="row section">
+                            <div class="col">
+                                <label>Tipo de Residuo</label>
+                                <select id="tipo-residuo">
+                                    <option value="PLASTICO">plastico</option>
+                                    <option value="PAPEL">papel</option>
+                                    <option value="VIDRO">vidro</option>
+                                    <option value="METAL">metal</option>
+                                    <option value="ELETRONICO">eletronico</option>
+                                    <option value="ORGANICO">organico</option>
+                                </select>
+                            </div>
+                            <div class="col">
+                                <label>Data</label>
+                                <input id="data-descarte" type="date">
+                            </div>
                         </div>
-                        <div class="stat-box">
-                            <h3>${data.mediaDescartesPorDia}</h3>
-                            <p>Média/dia</p>
+                        <div class="section">
+                            <label>Observacao</label>
+                            <textarea id="obs-descarte" rows="2"></textarea>
+                        </div>
+                        <div class="row section">
+                            <button id="btn-registrar-descarte">Registrar Descarte</button>
+                            <button id="btn-listar-descartes" style="background:#64748b">Listar Historico</button>
+                        </div>
+                        <div id="msg-descarte" class="small" style="margin-top:8px"></div>
+                    </div>
+
+                    <div class="card section">
+                        <h2 style="margin:0 0 8px 0;font-size:16px">Consulta de Historico de Descartes</h2>
+                        <div class="row section">
+                            <div class="col">
+                                <label>Nome do Usuario (filtro)</label>
+                                <input id="filtro-nome" type="text">
+                            </div>
+                            <div class="col">
+                                <label>Tipo de Residuo</label>
+                                <select id="filtro-tipo">
+                                    <option value="">Todos</option>
+                                    <option value="PLASTICO">plastico</option>
+                                    <option value="PAPEL">papel</option>
+                                    <option value="VIDRO">vidro</option>
+                                    <option value="METAL">metal</option>
+                                    <option value="ELETRONICO">eletronico</option>
+                                    <option value="ORGANICO">organico</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row section">
+                            <div class="col">
+                                <label>Data Inicio</label>
+                                <input id="filtro-data-inicio" type="date">
+                            </div>
+                            <div class="col">
+                                <label>Data Fim</label>
+                                <input id="filtro-data-fim" type="date">
+                            </div>
+                        </div>
+                        <div class="section">
+                            <label>Ponto</label>
+                            <select id="filtro-ponto"></select>
+                        </div>
+                        <div class="row section">
+                            <button id="btn-aplicar-filtro">Aplicar Filtro</button>
+                            <button id="btn-limpar-filtro" style="background:#64748b">Limpar</button>
+                        </div>
+                        <div class="list section">
+                            <table id="table-historico">
+                                <thead><tr><th>Data</th><th>Tipo</th><th>Local</th><th>Usuario</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
                         </div>
                     </div>
-                    <pre>${JSON.stringify(data, null, 2)}</pre>
-                `;
-                resultDiv.classList.add('show');
-            } catch (error) {
-                mostrarErro(resultDiv, error);
-            }
-        }
+                </main>
 
-        async function listarPontos() {
-            const resultDiv = document.getElementById('result-pontos');
-            try {
-                const response = await fetch(`${API_URL}/pontos-descarte`);
-                const data = await response.json();
-                
-                resultDiv.innerHTML = `
-                    <div class="status success">${data.length} pontos encontrados!</div>
-                    <pre>${JSON.stringify(data, null, 2)}</pre>
-                `;
-                resultDiv.classList.add('show');
-            } catch (error) {
-                mostrarErro(resultDiv, error);
-            }
-        }
+                <aside>
+                    <div class="card section">
+                        <h3 style="margin:0 0 8px 0;font-size:15px">Relatorio Resumido</h3>
+                        <div id="relatorio-panel" class="stats">
+                            <div class="stat"><div id="r-usuarios">0</div><div class="small">Usuarios</div></div>
+                            <div class="stat"><div id="r-pontos">0</div><div class="small">Pontos</div></div>
+                            <div class="stat"><div id="r-descartes">0</div><div class="small">Descartes</div></div>
+                        </div>
+                        <div style="margin-top:10px">
+                            <button id="btn-carregar-relatorio">Atualizar Relatorio</button>
+                        </div>
+                        <div id="relatorio-detalhe" style="margin-top:12px" class="small muted"></div>
+                    </div>
+                    <div class="card section">
+                        <h3 style="margin:0 0 8px 0;font-size:15px">Pontos Rápidos</h3>
+                        <div><button id="btn-ir-cadastro" style="width:100%">Ir para Cadastro</button></div>
+                    </div>
+                </aside>
+            </div>
+        </div>
 
-        async function criarPonto() {
-            const resultDiv = document.getElementById('result-pontos');
-            try {
-                const novoPonto = {
-                    nome: `Ponto Teste ${Date.now()}`,
-                    bairro: "Bairro Teste",
-                    tipoLocal: "publico",
-                    categoriaResiduos: "Todos",
-                    latitude: -23.5505,
-                    longitude: -46.6333
-                };
-                
-                const response = await fetch(`${API_URL}/pontos-descarte`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(novoPonto)
-                });
-                const data = await response.json();
-                
-                resultDiv.innerHTML = `
-                    <div class="status success">Ponto criado com ID: ${data.id}</div>
-                    <pre>${JSON.stringify(data, null, 2)}</pre>
-                `;
-                resultDiv.classList.add('show');
-            } catch (error) {
-                mostrarErro(resultDiv, error);
-            }
-        }
+        <script>
+            const API_URL = 'http://localhost:3000';
 
-        async function listarUsuarios() {
-            const resultDiv = document.getElementById('result-usuarios');
-            try {
-                const response = await fetch(`${API_URL}/usuarios`);
-                const data = await response.json();
-                
-                resultDiv.innerHTML = `
-                    <div class="status success">${data.length} usuarios encontrados!</div>
-                    <pre>${JSON.stringify(data, null, 2)}</pre>
-                `;
-                resultDiv.classList.add('show');
-            } catch (error) {
-                mostrarErro(resultDiv, error);
-            }
-        }
+            function showMessage(elId, text){document.getElementById(elId).textContent = text}
 
-        async function criarUsuario() {
-            const resultDiv = document.getElementById('result-usuarios');
-            try {
-                const novoUsuario = {
-                    nome: `Usuario${Date.now()}`,
-                    email: `usuario${Date.now()}@test.com`
-                };
-                
-                const response = await fetch(`${API_URL}/usuarios`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(novoUsuario)
-                });
-                const data = await response.json();
-                
-                resultDiv.innerHTML = `
-                    <div class="status success">Usuario criado com ID: ${data.id}</div>
-                    <pre>${JSON.stringify(data, null, 2)}</pre>
-                `;
-                resultDiv.classList.add('show');
-            } catch (error) {
-                mostrarErro(resultDiv, error);
-            }
-        }
-
-        async function listarDescartes() {
-            const resultDiv = document.getElementById('result-descartes');
-            try {
-                const response = await fetch(`${API_URL}/descartes`);
-                const data = await response.json();
-                
-                resultDiv.innerHTML = `
-                    <div class="status success">${data.length} descartes encontrados!</div>
-                    <pre>${JSON.stringify(data, null, 2)}</pre>
-                `;
-                resultDiv.classList.add('show');
-            } catch (error) {
-                mostrarErro(resultDiv, error);
-            }
-        }
-
-        async function criarDescarte() {
-            const resultDiv = document.getElementById('result-descartes');
-            try {
-                // Pega o primeiro usuário e ponto disponível
-                const usuarios = await fetch(`${API_URL}/usuarios`).then(r => r.json());
-                const pontos = await fetch(`${API_URL}/pontos-descarte`).then(r => r.json());
-                
-                if (usuarios.length === 0 || pontos.length === 0) {
-                    throw new Error('Crie pelo menos um usuário e um ponto primeiro!');
+            async function fetchJson(url, options){
+                const res = await fetch(url, options);
+                const txt = await res.text();
+                let body = null;
+                try{ body = txt ? JSON.parse(txt) : null }catch(e){ body = txt }
+                if(!res.ok){
+                    const msg = body && body.message ? body.message : (typeof body === 'string' ? body : res.status + ' ' + res.statusText);
+                    throw new Error(msg);
                 }
-                
-                const novoDescarte = {
-                    usuarioId: usuarios[0].id,
-                    pontoDescarteId: pontos[0].id,
-                    tipoResiduo: "plastico",
-                    data: new Date().toISOString().split('T')[0],
-                    observacao: "Teste via interface"
-                };
-                
-                const response = await fetch(`${API_URL}/descartes`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(novoDescarte)
-                });
-                const data = await response.json();
-                
-                resultDiv.innerHTML = `
-                    <div class="status success">Descarte registrado com ID: ${data.id}</div>
-                    <pre>${JSON.stringify(data, null, 2)}</pre>
-                `;
-                resultDiv.classList.add('show');
-            } catch (error) {
-                mostrarErro(resultDiv, error);
+                return body;
             }
-        }
 
-        function mostrarErro(div, error) {
-            div.innerHTML = `
-                <div class="status error">Erro!</div>
-                <pre>${error.message}</pre>
-            `;
-            div.classList.add('show');
-        }
+            async function carregarUsuarios(){
+                const sel = document.getElementById('select-usuario'); sel.innerHTML='';
+                const usuarios = await fetchJson(`${API_URL}/usuarios`);
+                usuarios.forEach(u => { const opt = document.createElement('option'); opt.value=u.id; opt.textContent = u.nome; sel.appendChild(opt) });
+                return usuarios;
+            }
 
-        window.onload = () => {
-            testarRelatorio();
-        };
-    </script>
-</body>
-</html>
+            async function carregarPontos(){
+                const sel = document.getElementById('select-ponto'); sel.innerHTML='';
+                const selFiltro = document.getElementById('filtro-ponto'); selFiltro.innerHTML='';
+                const pontos = await fetchJson(`${API_URL}/pontos-descarte`);
+                pontos.forEach(p => { const o=document.createElement('option'); o.value=p.id; o.textContent = p.nome + ' - ' + p.bairro; sel.appendChild(o); const o2=o.cloneNode(true); selFiltro.appendChild(o2) });
+                return pontos;
+            }
+
+            async function criarPonto(){
+                try{
+                    const nome = document.getElementById('ponto-nome').value.trim();
+                    const bairro = document.getElementById('ponto-bairro').value.trim();
+                    const tipoLocal = document.getElementById('ponto-tipo').value;
+                    const lat = parseFloat(document.getElementById('ponto-lat').value) || 0;
+                    const lon = parseFloat(document.getElementById('ponto-lon').value) || 0;
+                    const checkboxes = Array.from(document.querySelectorAll('#categorias-ponto input[type=checkbox]:checked')).map(c=>c.value);
+                    const categorias = checkboxes.length ? checkboxes.join(', ') : 'Todos';
+                    const body = { nome, bairro, tipoLocal, categoriaResiduos: categorias, latitude: lat, longitude: lon };
+                    const data = await fetchJson(`${API_URL}/pontos-descarte`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+                    showMessage('msg-ponto', 'Ponto criado: ID ' + data.id);
+                    await carregarPontos();
+                }catch(e){ showMessage('msg-ponto', 'Erro: ' + e.message) }
+            }
+
+            async function criarUsuario(){
+                try{
+                    const nome = document.getElementById('novo-usuario-nome').value.trim();
+                    const email = document.getElementById('novo-usuario-email').value.trim();
+                    if(!nome || !email) return showMessage('msg-descarte','Informe nome e email');
+                    const u = await fetchJson(`${API_URL}/usuarios`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,email})});
+                    showMessage('msg-descarte','Usuario criado: ID ' + u.id);
+                    document.getElementById('novo-usuario-nome').value=''; document.getElementById('novo-usuario-email').value='';
+                    await carregarUsuarios();
+                }catch(e){ showMessage('msg-descarte','Erro: ' + e.message) }
+            }
+
+            async function registrarDescarte(){
+                try{
+                    const usuarioId = parseInt(document.getElementById('select-usuario').value);
+                    const pontoDescarteId = parseInt(document.getElementById('select-ponto').value);
+                    const tipoResiduo = document.getElementById('tipo-residuo').value;
+                    const data = document.getElementById('data-descarte').value;
+                    const observacao = document.getElementById('obs-descarte').value || '';
+                    if(!usuarioId || !pontoDescarteId) return showMessage('msg-descarte','Selecione usuario e ponto');
+                    const body = { usuarioId, pontoDescarteId, tipoResiduo, data, observacao };
+                    const resp = await fetchJson(`${API_URL}/descartes`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+                    showMessage('msg-descarte','Descarte registrado: ID ' + resp.id);
+                }catch(e){ showMessage('msg-descarte','Erro: ' + e.message) }
+            }
+
+            function montarQuery(obj){ const parts=[]; for(const k in obj){ if(obj[k]!=='' && obj[k]!==null && obj[k]!==undefined) parts.push(`${encodeURIComponent(k)}=${encodeURIComponent(obj[k])}`) } return parts.length? '?' + parts.join('&') : '' }
+
+            async function listarHistorico(){
+                try{
+                    const nome = document.getElementById('filtro-nome').value.trim();
+                    const tipo = document.getElementById('filtro-tipo').value;
+                    const dataInicio = document.getElementById('filtro-data-inicio').value;
+                    const dataFim = document.getElementById('filtro-data-fim').value;
+                    const ponto = document.getElementById('filtro-ponto').value;
+                    const q = montarQuery({ nomeUsuario: nome || undefined, tipoResiduo: tipo || undefined, dataInicio: dataInicio || undefined, dataFim: dataFim || undefined, pontoDescarteId: ponto || undefined });
+                    const rows = await fetchJson(`${API_URL}/descartes${q}`);
+                    const tbody = document.querySelector('#table-historico tbody'); tbody.innerHTML='';
+                    rows.forEach(r => { const tr=document.createElement('tr'); const d=new Date(r.data).toLocaleDateString(); tr.innerHTML=`<td>${d}</td><td>${r.tipoResiduo}</td><td>${r.pontoDescarte?.nome||''}</td><td>${r.usuario?.nome||''}</td>`; tbody.appendChild(tr) });
+                }catch(e){ alert('Erro: ' + e.message) }
+            }
+
+            async function carregarRelatorio(){
+                try{
+                    const r = await fetchJson(`${API_URL}/relatorio`);
+                    document.getElementById('r-usuarios').textContent = r.numeroTotalUsuarios || 0;
+                    document.getElementById('r-pontos').textContent = r.totalPontosDescarte || 0;
+                    document.getElementById('r-descartes').textContent = r.totalDescartes || 0;
+                    const detalhe = `Local com mais registros: ${r.localComMaisRegistros.nome} (${r.localComMaisRegistros.totalRegistros})\nTipo mais frequente: ${r.tipoResiduoMaisFrequente.tipo} (${r.tipoResiduoMaisFrequente.quantidade})`;
+                    document.getElementById('relatorio-detalhe').textContent = detalhe;
+                }catch(e){ document.getElementById('relatorio-detalhe').textContent = 'Erro: ' + e.message }
+            }
+
+            document.getElementById('btn-criar-ponto').addEventListener('click', criarPonto);
+            document.getElementById('btn-listar-pontos').addEventListener('click', carregarPontos);
+            document.getElementById('btn-criar-usuario').addEventListener('click', criarUsuario);
+            document.getElementById('btn-registrar-descarte').addEventListener('click', registrarDescarte);
+            document.getElementById('btn-listar-descartes').addEventListener('click', listarHistorico);
+            document.getElementById('btn-aplicar-filtro').addEventListener('click', listarHistorico);
+            document.getElementById('btn-limpar-filtro').addEventListener('click', ()=>{ document.getElementById('filtro-nome').value=''; document.getElementById('filtro-tipo').value=''; document.getElementById('filtro-data-inicio').value=''; document.getElementById('filtro-data-fim').value=''; document.getElementById('filtro-ponto').value=''; listarHistorico() });
+            document.getElementById('btn-carregar-relatorio').addEventListener('click', carregarRelatorio);
+            document.getElementById('btn-ir-cadastro').addEventListener('click', ()=>{ window.scrollTo({top:0,behavior:'smooth'}) });
+
+            async function inicializar(){
+                try{ document.getElementById('api-url').textContent = API_URL; await carregarUsuarios(); await carregarPontos(); await carregarRelatorio(); await listarHistorico(); }catch(e){ console.error(e) }
+            }
+
+            inicializar();
+        </script>
+    </body>
+    </html>
+            }
